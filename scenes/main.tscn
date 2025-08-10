@@ -1,0 +1,59 @@
+[gd_scene load_steps=5 format=3 uid="uid://klgf5g2orm06"]
+
+[ext_resource type="Script" uid="uid://q4b55f78gd7b" path="res://scripts/player.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://j8x0fvfjro32" path="res://Sprites/Player.png" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dh4eijo3snn5m" path="res://scenes/coin.tscn" id="3_tbgi4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8dkgr"]
+size = Vector2(60, 92)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(172, 143)
+script = ExtResource("1_sugp2")
+
+[node name="Sprite" type="Sprite2D" parent="Player"]
+texture = ExtResource("2_jyhfs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_8dkgr")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(1, 0)
+zoom = Vector2(1.5, 1.5)
+
+[node name="Coin" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(44, 137)
+
+[node name="Coin5" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(89, 39)
+
+[node name="Coin2" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(78, 259)
+
+[node name="Coin10" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(161, 298)
+
+[node name="Coin3" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(285, 263)
+
+[node name="Coin4" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(274, 157)
+
+[node name="Coin11" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(348, 81)
+
+[node name="Coin6" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(218, 51)
+
+[node name="Coin7" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(366, 175)
+
+[node name="Coin8" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(305, 13)
+
+[node name="Coin9" parent="." instance=ExtResource("3_tbgi4")]
+position = Vector2(161, -22)
+
+[connection signal="body_entered" from="Coin" to="Coin" method="_on_coin_body_entered"]
